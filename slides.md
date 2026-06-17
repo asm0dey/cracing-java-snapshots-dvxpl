@@ -61,7 +61,7 @@ Started PetClinicApplication in 4.932 HOURS
 # Why do we need snapshots?
 
 ```bash +exec +acquire_terminal
-java -jar /home/finkel/work_self/spring-petclinic/build/libs/spring-petclinic-3.4.0.jar
+java -jar /home/finkel/work_self/spring-petclinic/target/spring-petclinic-4.0.0-SNAPSHOT.jar
 ```
 
 <!-- pause -->
@@ -156,7 +156,7 @@ https://bell-sw.com/pages/downloads/#jdk-21-lts
 
 <!-- pause -->
 
-_CRaC is first implemented by Azul, we support its fork_
+_CRaC was first implemented by Azul, we support its fork_
 
 <!-- end_slide -->
 
@@ -243,7 +243,7 @@ docker run --cap-add CAP_SYS_PTRACE --cap-add CAP_CHECKPOINT_RESTORE -d pre_crac
 
 # Now let's crack it and launch from snapshot!
 
-```shell +exec
+```shell
 ID=$(docker run --cap-add CAP_SYS_PTRACE --cap-add CAP_CHECKPOINT_RESTORE -d pre_crack)
 sleep 5
 docker exec -it $ID jcmd 129 JDK.checkpoint
@@ -285,7 +285,7 @@ PET=/home/finkel/work_self/spring-petclinic
 pushd $PET
 ./gradlew build -xtest
 popd
-cp $PET/build/libs/spring-petclinic-3.4.0.jar crac-spring
+cp $PET/build/libs/spring-petclinic-*.jar crac-spring
 ```
 <!-- pause -->
 
@@ -303,7 +303,7 @@ You know the drill...
 
 <!-- pause -->
 
-You guessed id!
+You guessed it!
 <!-- pause -->
 Let's break it!
 
@@ -311,7 +311,7 @@ Let's break it!
 
 # Now you know the basics!
 
-1. CRaC allows to startup any software almost instantly
+1. CRaC lets you start up almost any software almost instantly
 2. Building Docker with CRaC is not simple but doable
    1. Build jar
    2. Build docker with this jar startup in entrypoint
@@ -332,3 +332,5 @@ Let's break it!
 - Mastodon: @asm0dey@fosstodon.org
 - LinkedIn: @asm0dey
 - E-mail  : me@asm0dey.site
+
+![image:width:50%](./qr.png)

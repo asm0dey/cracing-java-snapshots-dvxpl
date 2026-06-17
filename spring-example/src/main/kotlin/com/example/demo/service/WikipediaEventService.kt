@@ -2,15 +2,20 @@ package com.example.demo.service
 
 import com.example.demo.model.WikipediaEvent
 import jakarta.annotation.PostConstruct
+import org.crac.Context
+import org.crac.Core
+import org.crac.Resource
 import org.slf4j.LoggerFactory
+import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Service
 import org.springframework.web.reactive.function.client.WebClient
+import reactor.core.Disposable
 import reactor.core.publisher.Mono
 import reactor.core.scheduler.Schedulers
 import java.time.LocalDateTime
 
 @Service
-class WikipediaEventService {
+class WikipediaEventService: Resource {
     private val logger = LoggerFactory.getLogger(WikipediaEventService::class.java)
     private val webClient = WebClient.builder().build()
 
@@ -21,12 +26,28 @@ class WikipediaEventService {
         timestamp = LocalDateTime.now(),
         content = "Waiting for first event..."
     )
+    lateinit var subscribe: Disposable
+    val wikipediaUrl = "https://stream.wikimedia.org/v2/stream/recentchange"
 
     @PostConstruct
-    fun connectToWikipediaStream() {
-        val wikipediaUrl = "https://stream.wikimedia.org/v2/stream/recentchange"
+    fun init() {
 
-        webClient.get()
+        connect()
+         Core.getGlobalContext().register(this)
+    }
+
+
+    var counter = 0
+    @Scheduled(cron = "* * * */3 */10 ?")
+    fun runEverySecond(){
+        counter++
+        println("I run every second, current tick is $counter")
+
+    }
+
+
+    private fun connect() {
+        subscribe = webClient.get()
             .uri(wikipediaUrl)
             .retrieve()
             .bodyToFlux(String::class.java)
@@ -74,5 +95,13 @@ class WikipediaEventService {
     fun getLatestEvent(): Mono<WikipediaEvent> {
         // If we haven't received any events yet, return the current event
         return Mono.just(currentEvent)
+    }
+
+    override fun beforeCheckpoint(context: Context<out Resource?>?) {
+        subscribe.dispose()
+    }
+
+    override fun afterRestore(context: Context<out Resource?>?) {
+        connect()
     }
 }

@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController
 import reactor.core.publisher.Mono
 
 @RestController
-@RequestMapping("/api/wikipedia")
+@RequestMapping("/wiki")
 class WikipediaController(private val wikipediaEventService: WikipediaEventService) {
 
     /**

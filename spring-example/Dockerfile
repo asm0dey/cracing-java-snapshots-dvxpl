@@ -1,4 +1,4 @@
-FROM bellsoft/liberica-runtime-container:jdk-21-crac-musl AS runner
+FROM bellsoft/liberica-runtime-container:jdk-crac-musl AS runner
 
-ADD ./build/libs/demo-0.0.1-SNAPSHOT.jar /app/app.jar
+COPY ./build/libs/demo-0.0.1-SNAPSHOT.jar /app/app.jar
 ENTRYPOINT java -XX:CRaCCheckpointTo=/app/checkpoint -jar /app/app.jar
