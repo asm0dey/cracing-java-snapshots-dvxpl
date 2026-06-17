@@ -60,7 +60,7 @@ Started PetClinicApplication in 4.932 HOURS
 
 # Why do we need snapshots?
 
-```bash +exec +acquire_terminal
+```bash +exec +pty
 java -jar /home/finkel/work_self/spring-petclinic/target/spring-petclinic-4.0.0-SNAPSHOT.jar
 ```
 
@@ -107,8 +107,6 @@ CRIU it: `criu --shell-job dump -t $(pidof -x ./my.sh)`
 
 Restore it: `criu --shell-job restore`
 
-<!-- end_slide -->
-<!-- alignment: center -->
 # Demo
 <!-- end_slide -->
 
@@ -205,8 +203,8 @@ ENTRYPOINT java -XX:CRaCCheckpointTo=/app/checkpoint Example
 
 <!-- pause -->
 
-```bash +exec
-docker build -t pre_crack -f crac2/Dockerfile crac2
+```bash +exec +pty
+docker build -t pre_crack -f crac1/Dockerfile crac1
 ```
 <!-- end_slide -->
 # Now let's crack it and launch from snapshot!

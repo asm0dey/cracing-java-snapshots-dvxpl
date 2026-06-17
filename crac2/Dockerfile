@@ -1,6 +1,5 @@
-FROM bellsoft/liberica-runtime-container:jdk-21-crac-musl AS runner
+FROM bellsoft/liberica-runtime-container:jdk-crac-musl AS runner
 
-ADD Example.java /app/Example.java
+COPY spring-petclinic-4.0.0-SNAPSHOT.jar /app/app.jar
 WORKDIR /app
-RUN javac Example.java
-ENTRYPOINT ["java", "-XX:CRaCCheckpointTo=/app/checkpoint", "Example"]
+ENTRYPOINT ["java", "-Djdk.crac.collect-fd-stacktraces=true", "-XX:CRaCCheckpointTo=/app/checkpoint", "-jar", "/app/app.jar"]
